@@ -38,6 +38,7 @@
   --gcweb-color-theme: #355688;
   --gcweb-color-theme-light: #33465c;
   --gcweb-color-accent: #26374a;
+  --gcweb-color-sub-footer-bg: #f8f8f8;
   --gcweb-color-border-red: #a62a1e;
   --gcweb-color-border-light: #ddd;
   --gcweb-color-legend-border: #e5e5e5;
@@ -763,6 +764,182 @@ ul.lst-spcd-2 ul {
 
 .glyphicon-search::before {
   content: "\e003";
+}
+
+[class*=list-col-] {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+[class*=list-col-] > li {
+  flex-basis: 100%;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+.list-col-xs-1 > li {
+  flex-basis: 100%;
+}
+
+.list-col-xs-2 > li {
+  flex-basis: 50%;
+}
+
+.list-col-xs-3 > li {
+  flex-basis: 33.3333333333%;
+}
+
+.list-col-xs-4 > li {
+  flex-basis: 25%;
+}
+
+@media (min-width: 768px) {
+  .list-col-sm-1 > li {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 768px) {
+  .list-col-sm-2 > li {
+    flex-basis: 50%;
+  }
+}
+@media (min-width: 768px) {
+  .list-col-sm-3 > li {
+    flex-basis: 33.3333333333%;
+  }
+}
+@media (min-width: 768px) {
+  .list-col-sm-4 > li {
+    flex-basis: 25%;
+  }
+}
+@media (min-width: 992px) {
+  .list-col-md-1 > li {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 992px) {
+  .list-col-md-2 > li {
+    flex-basis: 50%;
+  }
+}
+@media (min-width: 992px) {
+  .list-col-md-3 > li {
+    flex-basis: 33.3333333333%;
+  }
+}
+@media (min-width: 992px) {
+  .list-col-md-4 > li {
+    flex-basis: 25%;
+  }
+}
+@media (min-width: 1200px) {
+  .list-col-lg-1 > li {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 1200px) {
+  .list-col-lg-2 > li {
+    flex-basis: 50%;
+  }
+}
+@media (min-width: 1200px) {
+  .list-col-lg-3 > li {
+    flex-basis: 33.3333333333%;
+  }
+}
+@media (min-width: 1200px) {
+  .list-col-lg-4 > li {
+    flex-basis: 25%;
+  }
+}
+.colcount-xxs-2 {
+  column-count: 2;
+}
+
+.colcount-xxs-3 {
+  column-count: 3;
+}
+
+.colcount-xxs-4 {
+  column-count: 4;
+}
+
+@media (min-width: 480px) {
+  .colcount-xs-2 {
+    column-count: 2;
+  }
+}
+@media (min-width: 480px) {
+  .colcount-xs-3 {
+    column-count: 3;
+  }
+}
+@media (min-width: 480px) {
+  .colcount-xs-4 {
+    column-count: 4;
+  }
+}
+@media (min-width: 768px) {
+  .colcount-sm-2 {
+    column-count: 2;
+  }
+}
+@media (min-width: 768px) {
+  .colcount-sm-3 {
+    column-count: 3;
+  }
+}
+@media (min-width: 768px) {
+  .colcount-sm-4 {
+    column-count: 4;
+  }
+}
+@media (min-width: 992px) {
+  .colcount-md-2 {
+    column-count: 2;
+  }
+}
+@media (min-width: 992px) {
+  .colcount-md-3 {
+    column-count: 3;
+  }
+}
+@media (min-width: 992px) {
+  .colcount-md-4 {
+    column-count: 4;
+  }
+}
+@media (min-width: 1200px) {
+  .colcount-lg-2 {
+    column-count: 2;
+  }
+}
+@media (min-width: 1200px) {
+  .colcount-lg-3 {
+    column-count: 3;
+  }
+}
+@media (min-width: 1200px) {
+  .colcount-lg-4 {
+    column-count: 4;
+  }
+}
+[class*=colcount-] {
+  list-style-position: outside;
+  padding-left: 1.3em;
+}
+[class*=colcount-] > li {
+  margin-left: 1.3em;
+}
+[class*=colcount-].list-unstyled {
+  list-style: none outside none;
+  padding-left: 0;
+}
+[class*=colcount-].list-unstyled > li {
+  margin-left: 0;
 }
 
 .row {
@@ -1761,6 +1938,111 @@ input#wb-srch-q {
   }
   .application-bar h2 {
     font-size: 34px;
+  }
+}
+#wb-info {
+  position: relative;
+  z-index: 5;
+}
+#wb-info h3 {
+  font-size: 1.625rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+#wb-info a {
+  text-decoration: none;
+}
+#wb-info nav {
+  padding-bottom: 0.75rem;
+  padding-top: 2.25rem;
+  position: relative;
+}
+#wb-info nav ul[class*=colcount-] {
+  column-gap: 0;
+}
+#wb-info nav li {
+  margin-bottom: 1.5rem;
+}
+
+.gc-contextual {
+  background-color: var(--gcweb-color-theme-light);
+  color: var(--gcweb-color-body-bg);
+}
+.gc-contextual nav {
+  padding-bottom: 0;
+}
+.gc-contextual a {
+  color: inherit;
+}
+.gc-contextual a:hover {
+  text-decoration: underline;
+}
+
+.gc-main-footer {
+  background-color: var(--gcweb-color-accent);
+  color: var(--gcweb-color-body-bg);
+}
+.gc-main-footer h4 {
+  margin-bottom: 2rem;
+  margin-top: 1.75rem;
+  position: relative;
+}
+.gc-main-footer h4::before {
+  border-bottom: 4px solid currentColor;
+  content: "";
+  display: block;
+  position: absolute;
+  top: -1.5rem;
+  width: 40px;
+}
+.gc-main-footer a {
+  color: inherit;
+}
+.gc-main-footer a:hover {
+  text-decoration: underline;
+}
+
+.gc-sub-footer {
+  background-color: var(--gcweb-color-sub-footer-bg);
+  color: var(--gcweb-color-text);
+  padding: 1.75rem 0 2.25rem;
+}
+.gc-sub-footer.container,
+.gc-sub-footer .d-flex {
+  display: flex;
+  align-items: center;
+}
+.gc-sub-footer nav {
+  flex: 1 1 auto;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+.gc-sub-footer nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+.gc-sub-footer nav ul li {
+  display: inline-block;
+  margin-bottom: 0;
+  margin-inline-end: 0.5rem;
+}
+.gc-sub-footer nav ul li:not(:first-child)::before {
+  content: "•";
+  margin-inline-end: 0.7rem;
+}
+.gc-sub-footer .wtrmrk {
+  align-self: flex-end;
+  text-align: right;
+}
+.gc-sub-footer .wtrmrk img {
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 992px) {
+  .gc-sub-footer .wtrmrk img {
+    height: 48px;
   }
 }
 #wb-bc h2 {

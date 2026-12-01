@@ -1,0 +1,6 @@
+<%= render Gcweb::FooterComponent.new do |footer| %>
+  <% footer.with_contextual(title: t("previews.page_shell.application")) do |contextual| %>
+    <% contextual.with_item(t("previews.page_shell.health"), "#") %>
+    <% contextual.with_item(t("previews.page_shell.diseases"), "#") %>
+  <% end %>
+<% end %>

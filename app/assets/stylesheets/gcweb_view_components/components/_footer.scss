@@ -1,0 +1,137 @@
+// The global footer (GCWeb sites/footers), Gcweb::FooterComponent: the
+// optional contextual band (.gc-contextual), the main band
+// (.gc-main-footer) with the Government of Canada links and the themes and
+// topics menu, and the sub-footer band (.gc-sub-footer) with the corporate
+// links and the Government of Canada wordmark.
+//
+// Ids and classes are GCWeb's: #wb-info is a page-level landmark GCWeb's
+// own JavaScript and analytics look for. list-col-*/colcount-* (the link
+// grids) live in the utilities layer, shared with any other component that
+// needs an even link grid.
+
+#wb-info {
+  position: relative;
+  z-index: 5;
+
+  h3 {
+    font-size: 1.625rem;
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  nav {
+    padding-bottom: 0.75rem;
+    padding-top: 2.25rem;
+    position: relative;
+
+    ul[class*="colcount-"] {
+      column-gap: 0;
+    }
+
+    li {
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+.gc-contextual {
+  background-color: var(--gcweb-color-theme-light);
+  color: var(--gcweb-color-body-bg);
+
+  nav {
+    padding-bottom: 0;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.gc-main-footer {
+  background-color: var(--gcweb-color-accent);
+  color: var(--gcweb-color-body-bg);
+
+  h4 {
+    margin-bottom: 2rem;
+    margin-top: 1.75rem;
+    position: relative;
+
+    &::before {
+      border-bottom: 4px solid currentColor;
+      content: "";
+      display: block;
+      position: absolute;
+      top: -1.5rem;
+      width: 40px;
+    }
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.gc-sub-footer {
+  background-color: var(--gcweb-color-sub-footer-bg);
+  color: var(--gcweb-color-text);
+  padding: 1.75rem 0 2.25rem;
+
+  // Bootstrap's d-flex/align-items-center (the band's container) and
+  // align-self-end (the wordmark), as GCWeb's own markup uses.
+  &.container,
+  .d-flex {
+    display: flex;
+    align-items: center;
+  }
+
+  nav {
+    flex: 1 1 auto;
+    padding-bottom: 0;
+    padding-top: 0;
+
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        display: inline-block;
+        margin-bottom: 0;
+        margin-inline-end: 0.5rem;
+
+        &:not(:first-child)::before {
+          content: "•";
+          margin-inline-end: 0.7rem;
+        }
+      }
+    }
+  }
+
+  .wtrmrk {
+    align-self: flex-end;
+    text-align: right;
+
+    img {
+      height: 40px;
+      width: auto;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .gc-sub-footer .wtrmrk img {
+    height: 48px;
+  }
+}
