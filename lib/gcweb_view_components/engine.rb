@@ -25,6 +25,7 @@ module GcwebViewComponents
       next unless app.config.respond_to?(:assets)
 
       if app.config.assets.respond_to?(:excluded_paths)
+        app.config.assets.excluded_paths ||= []
         app.config.assets.excluded_paths << root.join("app/assets/javascripts").to_s
       end
     end
