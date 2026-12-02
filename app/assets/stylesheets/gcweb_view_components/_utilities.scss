@@ -1,5 +1,7 @@
 // WET / GCWeb helper classes the components output.
 
+@use "sass:math";
+
 // Visually hidden, still announced by screen readers.
 .wb-inv {
   clip-path: inset(50%);
@@ -127,4 +129,76 @@ ul.lst-spcd-2 {
 
 .glyphicon-search::before {
   content: "\e003";
+}
+
+// Links laid out in even flex columns (GCWeb's footer government-wide and
+// contextual link lists): `list-col-{xs,sm,md,lg}-{1,2,3,4}`, one per
+// breakpoint, re-evaluated as the viewport grows.
+[class*="list-col-"] {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding-left: 0;
+  padding-right: 0;
+
+  > li {
+    flex-basis: 100%;
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+}
+
+@each $breakpoint, $width in (xs: 0, sm: 768px, md: 992px, lg: 1200px) {
+  @for $columns from 1 through 4 {
+    $basis: math.percentage(math.div(1, $columns));
+
+    @if $width == 0 {
+      .list-col-#{$breakpoint}-#{$columns} > li {
+        flex-basis: $basis;
+      }
+    } @else {
+      @media (min-width: $width) {
+        .list-col-#{$breakpoint}-#{$columns} > li {
+          flex-basis: $basis;
+        }
+      }
+    }
+  }
+}
+
+// Multi-column text lists (GCWeb's footer themes and topics list):
+// `colcount-{xxs,xs,sm,md,lg}-{2,3,4}`. GCWeb's own breakpoints (not
+// Bootstrap's): xxs is unconditional, xs activates at 480px up.
+@each $breakpoint, $width in (xxs: 0, xs: 480px, sm: 768px, md: 992px, lg: 1200px) {
+  @for $columns from 2 through 4 {
+    @if $width == 0 {
+      .colcount-#{$breakpoint}-#{$columns} {
+        column-count: $columns;
+      }
+    } @else {
+      @media (min-width: $width) {
+        .colcount-#{$breakpoint}-#{$columns} {
+          column-count: $columns;
+        }
+      }
+    }
+  }
+}
+
+[class*="colcount-"] {
+  list-style-position: outside;
+  padding-left: 1.3em;
+
+  > li {
+    margin-left: 1.3em;
+  }
+
+  &.list-unstyled {
+    list-style: none outside none;
+    padding-left: 0;
+
+    > li {
+      margin-left: 0;
+    }
+  }
 }

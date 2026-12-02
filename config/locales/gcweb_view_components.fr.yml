@@ -8,6 +8,13 @@ fr:
       language_selection: "Sélection de la langue"
       search: "Recherche"
       search_canada_ca: "Rechercher dans Canada.ca"
+    # The global footer (GCWeb v20.0.1 sites/footers).
+    footer:
+      about_this_site: "À propos de ce site"
+      government_of_canada: "Gouvernement du Canada"
+      themes_and_topics: "Thèmes et sujets"
+      government_of_canada_corporate: "Organisation du gouvernement du Canada"
+      wordmark_alt: "Symbole du gouvernement du Canada"
     # The breadcrumb trail's hidden heading (sites/breadcrumbs).
     breadcrumbs:
       title: "Vous êtes ici :"
